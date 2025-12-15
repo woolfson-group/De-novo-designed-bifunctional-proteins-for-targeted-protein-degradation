@@ -1,0 +1,40 @@
+<ROSETTASCRIPTS>
+	<SCOREFXNS>
+		<ScoreFunction name="r15" weights="ref2015.wts" />
+	</SCOREFXNS>
+	<RESIDUE_SELECTORS>
+		<Chain name="target" chains="B" />
+		<Chain name="binder" chains="A" />
+		<Neighborhood name="select_interface" selector="binder" distance="12.0" />
+		<And name="target_interface" selectors="select_interface,target" />
+		<Logic name="far_from_interface" selectors="target and (not select_interface)" />
+	</RESIDUE_SELECTORS>
+	<PACKER_PALETTES>
+	</PACKER_PALETTES>
+	<TASKOPERATIONS>
+		        <IncludeCurrent name="use_input_rotamer" />
+	</TASKOPERATIONS>
+	<SIMPLE_METRICS>
+		<SasaMetric name="calc_sasa" residue_selector="select_interface" />
+	</SIMPLE_METRICS>
+	<FILTERS>
+		<ShapeComplementarity name="shape_comp" min_sc="0.01" jump="1" write_int_area="true" />
+	</FILTERS>
+	<MOVERS>
+        <FastRelax name="final_frlx" repeats="3" scorefxn="r15" min_type="dfpmin" task_operations="use_input_rotamer" >
+        	<MoveMap name="min_mm2" >
+            	<ResidueSelector selector="target_interface" bb="0" chi="1" />
+            	<ResidueSelector selector="binder" bb="1" chi="1" />
+            </MoveMap>
+        </FastRelax>
+       	<InterfaceAnalyzerMover name="calc_ddG" scorefxn="r15" pack_separated="false" pack_input="false" ligandchain="A" interface_sc="true" />
+       	<RunSimpleMetrics name="run_metrics" metrics="calc_sasa" prefix="metric_" />
+	</MOVERS>
+	<PROTOCOLS>
+		<Add mover="final_frlx" />
+		<Add mover="calc_ddG" />
+		<Add mover="run_metrics" />
+		<Add filter="shape_comp" />
+	</PROTOCOLS>
+	<OUTPUT scorefxn="r15" />
+</ROSETTASCRIPTS>

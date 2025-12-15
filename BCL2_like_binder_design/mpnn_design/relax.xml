@@ -1,0 +1,42 @@
+<ROSETTASCRIPTS>
+  <SCOREFXNS>
+    <ScoreFunction name="fa_ref2015" weights="ref2015"/>
+  </SCOREFXNS>
+
+  <TASKOPERATIONS>
+  </TASKOPERATIONS>
+
+  <RESIDUE_SELECTORS>
+    <And name="all">
+      <Chain chains="A"/>
+      <Chain chains="B"/>
+    </And>
+  </RESIDUE_SELECTORS>
+
+  <MOVE_MAP_FACTORIES>
+    <MoveMapFactory name="movemap" bb="1" chi="1">
+      <Backbone residue_selector="all" />
+      <Chi residue_selector="all" />
+    </MoveMapFactory>
+  </MOVE_MAP_FACTORIES>
+
+  <TASKOPERATIONS>
+  </TASKOPERATIONS>
+
+  <FILTERS>
+  </FILTERS>
+
+  <MOVERS>
+    <FastRelax name="fastrelax" scorefxn="fa_ref2015" repeats="3" movemap_factory="movemap" relaxscript="InterfaceRelax2019">
+    </FastRelax>
+  </MOVERS>
+
+  <APPLY_TO_POSE>
+  </APPLY_TO_POSE>
+
+  <PROTOCOLS>
+    <Add mover_name="fastrelax"/>
+  </PROTOCOLS>
+
+  <OUTPUT />
+</ROSETTASCRIPTS>

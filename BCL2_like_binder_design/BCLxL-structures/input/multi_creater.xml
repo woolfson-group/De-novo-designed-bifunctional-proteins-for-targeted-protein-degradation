@@ -1,0 +1,25 @@
+<ROSETTASCRIPTS>
+	<SCOREFXNS>
+		Basic scorefunction
+		<ScoreFunction name="r15" weights="ref2015.wts" />
+	</SCOREFXNS>
+	<RESIDUE_SELECTORS>
+		<Chain name="peptide" chains="A" />
+	</RESIDUE_SELECTORS>
+	<MOVERS>
+		<Small name="smallMover"
+       		residue_selector="peptide"
+       		scorefxn="r15"
+       		temperature="15.0"
+       		nmoves="20"
+       		angle_max="10.0" />
+
+		<FastRelax name="relax" scorefxn="r15" repeats="3" />
+    <AtomTree name="foldtree" fold_tree_file="foldtree_BCLxL.txt" />
+	</MOVERS>
+	<PROTOCOLS>
+		<Add mover="foldtree" />
+		<Add mover="smallMover" />
+	</PROTOCOLS>
+	<OUTPUT scorefxn="REF2015" />
+</ROSETTASCRIPTS>

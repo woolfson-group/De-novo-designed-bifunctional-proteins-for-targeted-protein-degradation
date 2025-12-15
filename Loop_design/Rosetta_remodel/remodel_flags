@@ -1,0 +1,12 @@
+-s input_files/Rosetta_remodel_input_4res_loop_relax.pdb
+-run::chain A
+-database /home/shared/rosetta/main/database
+-remodel:blueprint input_files/blueprint_Free_edge_4res_Loop 
+-remodel::num_trajectory 100
+-remodel::dr_cycles 5
+-remodel::use_pose_relax
+-remodel::save_top 100
+-remodel::generic_aa V
+-overwrite
+-ex1
+-ex2
